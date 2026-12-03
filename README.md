@@ -23,6 +23,7 @@ Simulated annealing reached the proven optimum in both cases. Case 2 has a perfe
 | `exact_check.py` | Solves the same problem exactly (mixed-integer program, HiGHS via SciPy) to prove the optimal number of same-type pairs |
 | `QUBO_InCore_Fuel_Management_Report.pdf` | Full report: model, QUBO formulation, results, verification and next steps (`.docx` version also included) |
 | `figures/` | Core numbering map and result layouts |
+| `core193_three_fuel/` | Extension to a 193-assembly core with three fuel types |
 
 ## Model in brief
 
@@ -39,9 +40,13 @@ jupyter notebook In_core.ipynb   # simulated annealing with OpenJij
 python exact_check.py            # exact optimum for both cases
 ```
 
+## Extension: 193-assembly core with three fuel types
+
+The model was later scaled to a full-size, 193-assembly core loaded with fresh, once-burned and twice-burned fuel (579 binary variables). Simulated annealing on the QUBO reached the proven optimum, a layout with no same-type neighbours, for both fuel mixes tested, but only after the penalty weight was lowered from λ = 5 to λ = 1.5. With λ = 5 the search stalled at 28–29 same-type pairs. Code and results are in [`core193_three_fuel/`](core193_three_fuel/).
+
 ## Next steps
 
-Three fuel types (fresh, once-burned and twice-burned), a full 193-assembly reactor core, and a runtime and solution-quality comparison between simulated annealing and an exact solver.
+Placement rules used in practice, such as keeping fresh fuel away from the core edge, and a comparison of runtime and solution quality between simulated annealing and an exact solver as the problem grows.
 
 ## References
 
